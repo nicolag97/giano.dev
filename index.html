@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nicola Gianoli portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of a senior backend engineer and engineering leader. Sections: introduction, five case studies with context, problem, personal contribution, trade-offs and results, skills and contact. Clean editorial layout with light and dark themes. Also called developer portfolio or CV site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: single narrow column, mono labels as a spine, case studies as expandable rows. */
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --ink:#14171f; --muted:#5a6272; --line:#dde1e8; --accent:#0b6b63;
+  --font-display:'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;
+  --font-body:'IBM Plex Sans','Helvetica Neue',Arial,sans-serif;
+  --font-mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#0f1218;--surface:#171b23;--ink:#e8ebf0;--muted:#9aa3b2;--line:#2a303b;--accent:#5fd3c6;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0f1218;--surface:#171b23;--ink:#e8ebf0;--muted:#9aa3b2;--line:#2a303b;--accent:#5fd3c6;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--font-body)}
+a{color:var(--accent)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header.top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:24px 0;font:500 13px var(--font-mono);color:var(--muted)}
+header.top nav{display:flex;gap:20px;flex-wrap:wrap}
+header.top a{color:var(--muted);text-decoration:none}
+header.top a:hover{color:var(--accent)}
+.hero{padding:48px 0 40px;border-bottom:1px solid var(--line)}
+.label{font:500 12px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+h1{font:700 clamp(40px,7vw,68px)/1.02 var(--font-display);margin:0 0 20px;letter-spacing:-.02em;text-wrap:balance}
+.lead{font-size:20px;max-width:62ch;margin:0 0 24px;text-wrap:pretty}
+.facts{display:flex;flex-wrap:wrap;gap:8px 24px;font:400 13px var(--font-mono);color:var(--muted);margin:0;padding:0;list-style:none}
+.facts b{color:var(--ink);font-weight:500}
+section{padding:48px 0;border-bottom:1px solid var(--line)}
+h2{font:700 28px/1.2 var(--font-display);margin:0 0 8px;letter-spacing:-.01em;text-wrap:balance}
+.sub{color:var(--muted);margin:0 0 28px;max-width:62ch}
+details{background:var(--surface);border:1px solid var(--line);border-radius:6px;margin:0 0 12px}
+summary{cursor:pointer;list-style:none;padding:20px 22px;display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:start}
+summary::-webkit-details-marker{display:none}
+summary .tag{grid-column:1/-1;font:500 12px var(--font-mono);color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
+summary h3{margin:0;font:700 22px/1.25 var(--font-display);text-wrap:balance}
+summary .chev{font:500 14px var(--font-mono);color:var(--muted);align-self:center;white-space:nowrap}
+summary .chev::after{content:"Read +"}
+details[open] summary .chev::after{content:"Close \2212"}
+summary .one{grid-column:1/-1;margin:0;color:var(--muted)}
+.body{padding:4px 22px 24px;border-top:1px solid var(--line)}
+.body h4{font:500 12px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:24px 0 8px}
+.body p,.body ul{margin:0 0 8px;max-width:66ch}
+.body ul{padding-left:20px}
+.body li{margin-bottom:6px}
+.role{border-left:3px solid var(--accent);padding:2px 0 2px 14px;margin:20px 0 0;max-width:66ch}
+.role strong{font-weight:600}
+.nums{display:flex;flex-wrap:wrap;gap:12px 32px;margin:16px 0 0;padding:0;list-style:none}
+.nums li{display:flex;flex-direction:column}
+.nums b{font:700 26px/1.1 var(--font-display);font-variant-numeric:tabular-nums}
+.nums span{font:400 12px var(--font-mono);color:var(--muted)}
+.skills{display:grid;grid-template-columns:150px 1fr;gap:10px 24px;margin:0}
+.skills dt{font:500 12px var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.skills dd{margin:0}
+.lead-list{max-width:66ch;padding-left:20px;margin:0}
+.lead-list li{margin-bottom:8px}
+footer{padding:48px 0 64px}
+.links{font:500 14px var(--font-mono);margin:16px 0 0}
+.mail{font:700 clamp(22px,4vw,34px) var(--font-display);word-break:break-all}
+@media(max-width:560px){.skills{grid-template-columns:1fr;gap:2px}.skills dd{margin-bottom:12px}summary{padding:16px}.body{padding:4px 16px 20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <span>nicola gianoli</span>
+  <nav><a href="#work">Work</a><a href="#skills">Skills</a><a href="#leadership">Leadership</a><a href="#contact">Contact</a></nav>
+</header>
+
+<div class="hero">
+  <p class="label">Backend engineer · Engineering leader</p>
+  <h1>I build multi-tenant backends that hold up on match day.</h1>
+  <p class="lead">Co-founder and CTO of Diveedi Lab for seven years. I designed Go microservice platforms on Kubernetes for Serie A and Serie B clubs, grew an engineering team from 2 to 10, and hired 15+ engineers along the way.</p>
+  <ul class="facts">
+    <li><b>Go</b> first, then Java/Spring, Python, Node</li>
+    <li><b>Kubernetes</b> on-prem and AWS</li>
+    <li><b>Valtellina, Italy</b> · remote / hybrid</li>
+    <li>English C1</li>
+  </ul>
+</div>
+
+<section id="work">
+  <p class="label">Selected work</p>
+  <h2>Six projects, with what I did myself</h2>
+  <p class="sub">Each case states my own contribution separately from the team's. Open one to read it.</p>
+
+  <details open>
+    <summary>
+      <span class="tag">Flagship · 7 years in production</span>
+      <h3>Ticketag: multi-tenant ticket resale for Italian football clubs</h3>
+      <span class="chev"></span>
+      <p class="one">A white-label platform where season-ticket holders resell seats, running for 9 club deployments and integrated with TicketOne.</p>
+    </summary>
+    <div class="body">
+      <ul class="nums">
+        <li><b>9</b><span>club deployments</span></li>
+        <li><b>7 yrs</b><span>in production</span></li>
+        <li><b>120,000+</b><span>customers served</span></li>
+        <li><b>1,400</b><span>matches</span></li>
+        <li><b>~10,000</b><span>concurrent accesses at peak</span></li>
+      </ul>
+      <h4>Context</h4>
+      <p>Ticketag is used by Serie A and Serie B clubs. Each club gets its own branded instance with its own logo, colors and resale rules. The platform integrates with TicketOne, the official ticket office.</p>
+      <h4>Problem</h4>
+      <p>Clubs needed season-ticket holders to resell unused seats, with refunds, club-defined rules and reporting for the ticket office. Traffic is spiky: it concentrates around match days, with peaks of about 10,000 concurrent accesses and thousands of tickets sold. Every club wanted its own look and rules, without a separate product per club.</p>
+      <h4>What I did</h4>
+      <ul>
+        <li>Designed the whole architecture in a team of 5 engineers. I owned the system design.</li>
+        <li>Built the backend as Go microservices on Kubernetes, with OAuth 2.0 authentication.</li>
+        <li>Designed the multi-tenancy layer: shared instances, a tenant id on every record, isolated with PostgreSQL row-level security (RLS).</li>
+        <li>Built the customization layer: a shared design system and independently branded SPAs per club.</li>
+        <li>Integrated TicketOne and other third-party ticketing gateways.</li>
+        <li>Added payments with Stripe Connect (custom accounts) for seller payouts, plus a custom economic invoicing system that integrates with Agenzia delle Entrate to send electronic invoices (e-invoicing).</li>
+        <li>Set up pre-scaling and autoscaling on Kubernetes for match days.</li>
+      </ul>
+      <h4>Decisions and trade-offs</h4>
+      <ul>
+        <li><strong>Shared instances with row-level isolation, not one deployment per club.</strong> Lower running cost and one codebase to ship. The price: an isolation bug would affect every tenant, so tenant scoping is enforced in the database with RLS, not only in application code.</li>
+        <li><strong>Pre-scaling plus autoscaling.</strong> Match days are predictable, so capacity goes up ahead of known events and autoscaling covers the rest.</li>
+        <li><strong>Stripe Connect for payouts.</strong> Payment handling stays with a regulated provider while the platform controls the payout flow.</li>
+        <li><strong>Shared design system, branded SPAs.</strong> Clubs look distinct without forking the frontend.</li>
+      </ul>
+      <h4>Results</h4>
+      <p>The platform has run for 7 years across 9 club deployments and handled match-day peaks of about 10,000 concurrent accesses.</p>
+      <p class="role"><strong>My part:</strong> system design and architecture for the whole platform, with a team of 5.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>
+      <span class="tag">Own product · 2020–2026</span>
+      <h3>Diveedi: a Go microservice platform for sharing digital subscriptions</h3>
+      <span class="chev"></span>
+      <p class="one">A consumer product I designed end to end and largely wrote, online for six years with more than 100,000 users.</p>
+    </summary>
+    <div class="body">
+      <ul class="nums">
+        <li><b>100k+</b><span>users</span></li>
+        <li><b>4–5</b><span>Go microservices</span></li>
+        <li><b>2020–2026</b><span>online</span></li>
+      </ul>
+      <h4>What it was</h4>
+      <p>Diveedi was a consumer product of our company, separate from the client work. Users created sharing groups with a number of seats on a digital subscription, then sold the free seats or bought seats in other groups. That meant handling payments between strangers and storing shared credentials safely.</p>
+      <h4>What I did</h4>
+      <ul>
+        <li>Designed the whole architecture myself, in a team of 6, and wrote at least 60% of the code.</li>
+        <li>Built the backend in Go as 4 to 5 microservices on Kubernetes: API, chat, financial, identity provider and credentials. Services talk over gRPC for synchronous calls and NATS for asynchronous events. PostgreSQL was the database.</li>
+        <li>Features: group creation with seats for sale or purchase, an in-group chat on NATS, and dedicated services for payments and credential storage. Shared credentials lived in HashiCorp Vault.</li>
+      </ul>
+      <h4>Decisions and trade-offs</h4>
+      <ul>
+        <li><strong>gRPC for calls, NATS for events.</strong> Direct calls where a service needs an answer, events for chat and notifications.</li>
+        <li><strong>Leader election for scheduled jobs.</strong> With several replicas of a service, each one would fire the same cron job. An etcd cluster (Raft consensus) elects the one replica that runs it, so jobs never run twice.</li>
+      </ul>
+      <h4>Outcome</h4>
+      <p>The service ran from 2020 to 2026 and passed 100,000 users. We shut it down because it was not economically sustainable.</p>
+      <p class="role"><strong>My part:</strong> architecture and at least 60% of the Go code, in a team of 6.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>
+      <span class="tag">Internal platform</span>
+      <h3>One login, one pipeline: the internal stack for a 10+ person team</h3>
+      <span class="chev"></span>
+      <p class="one">SSO, shared databases, CI/CD, ticketing and time tracking, built in-house instead of bought per product.</p>
+    </summary>
+    <div class="body">
+      <h4>Context</h4>
+      <p>Diveedi Lab grew from 2 founders to a team of 10+ shipping several products and client projects.</p>
+      <h4>Problem</h4>
+      <p>Every product needed the same basics: authentication, shared databases, deployment pipelines, ticketing and time tracking. Buying a SaaS tool for each workflow and wiring them together did not fit a small company.</p>
+      <h4>What I did</h4>
+      <ul>
+        <li>Designed the whole internal stack myself.</li>
+        <li>Single sign-on across internal tools with OAuth 2.0 / OIDC, using Keycloak as the company identity provider.</li>
+        <li>Shared databases and CI/CD pipelines used by all products.</li>
+        <li>An internal ticketing system.</li>
+        <li>A custom time-tracking tool in Go (Fiber) with a React frontend and OIDC login.</li>
+      </ul>
+      <h4>Decisions and trade-offs</h4>
+      <ul>
+        <li><strong>Build and self-host the core workflows.</strong> Control and no per-seat cost. The price is maintenance time for a small team.</li>
+        <li><strong>One identity provider for everything.</strong> One login for people and tools, simpler onboarding and offboarding. Because the integration is standard OIDC, the provider can be swapped to match a client's setup.</li>
+        <li><strong>Go and Fiber for internal tools.</strong> Same stack as the main backend, so any engineer can maintain them.</li>
+      </ul>
+      <h4>Results</h4>
+      <p>More than 10 people ship across products without external SaaS for core workflows.</p>
+      <p class="role"><strong>My part:</strong> design of the full internal stack.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>
+      <span class="tag">Frontend / SDK</span>
+      <h3>Dunkest: one Flutter core for 7–8 white-label fantasy-sports apps</h3>
+      <span class="chev"></span>
+      <p class="one">A shared Dart/Flutter library behind every Fantaking game, with 1M+ users across the products.</p>
+    </summary>
+    <div class="body">
+      <ul class="nums">
+        <li><b>7–8</b><span>white-label apps</span></li>
+        <li><b>1M+</b><span>users</span></li>
+        <li><b>~1 week</b><span>to launch a new game</span></li>
+      </ul>
+      <h4>Context</h4>
+      <p>Fantaking runs fantasy-sports games for leagues, media and brands on a unified backend with gRPC services. Dunkest is the fantasy platform in that family. The apps cover basketball, tennis, volleyball and other disciplines.</p>
+      <h4>Problem</h4>
+      <p>Many games need their own brand but share most of their behavior. Live-sports traffic arrives in bursts. Building each app separately would multiply cost and bugs.</p>
+      <h4>What I did</h4>
+      <ul>
+        <li>Designed and wrote the white-label Flutter/Dart core library (SDK) used by all Fantaking games.</li>
+        <li>Set cross-product patterns so a new game or client can be onboarded quickly and delivery stays resilient during live-sports bursts.</li>
+      </ul>
+      <h4>Decisions and trade-offs</h4>
+      <p><strong>One shared core library, thin branded apps.</strong> A new game launches fast. The cost is that a library change reaches every app, so releases need care. The library follows semantic versioning.</p>
+      <h4>Results</h4>
+      <p>7–8 white-label apps in production on the same core, 1M+ users, and a new game live in about a week.</p>
+      <p class="role"><strong>My part:</strong> the Flutter/Dart platform, frontend only, in a team of 4. The backend and infrastructure were handled by others.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>
+      <span class="tag">Healthcare data</span>
+      <h3>DataHealth: a clinical-study archive on hybrid Kubernetes</h3>
+      <span class="chev"></span>
+      <p class="one">Architecture and access control for sensitive clinical data, queryable in natural language. Not yet released.</p>
+    </summary>
+    <div class="body">
+      <h4>Context</h4>
+      <p>DataHealth archives data from concluded clinical studies and lets researchers query it in natural language. It was the company's entry into healthcare. The team was 5–6 people.</p>
+      <h4>Problem</h4>
+      <p>Clinical data is sensitive. It carries data residency and security requirements, and different users must see different data.</p>
+      <h4>What I did</h4>
+      <ul>
+        <li>Lead architect of the platform, and developer of a good part of the code.</li>
+        <li>Designed a hybrid on-prem/cloud Kubernetes architecture to satisfy residency and security requirements.</li>
+        <li>Designed the permissions model with role-based access control (RBAC).</li>
+      </ul>
+      <h4>Decisions and trade-offs</h4>
+      <p><strong>Hybrid on-prem and cloud.</strong> Sensitive data stays where residency rules require, and the cloud is used where allowed. The price is more operational complexity across two environments.</p>
+      <p class="role"><strong>My part:</strong> architecture, permissions model and a good part of the code, in a team of 5–6.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>
+      <span class="tag">Consulting</span>
+      <h3>Banking: fixing loan amortization in legacy Java</h3>
+      <span class="chev"></span>
+      <p class="one">Production bug-fixing and new cases on repayment-plan generation for major Italian banking institutions.</p>
+    </summary>
+    <div class="body">
+      <h4>Context</h4>
+      <p>Consulting work on enterprise platforms in Java 8 and Spring for major Italian banking and payments institutions.</p>
+      <h4>Problem</h4>
+      <p>Loan amortization schedules were generated by legacy code. Wrong figures could come from the data, from the calculation, or from a case the code did not handle, and that made bugs hard to trace.</p>
+      <h4>What I did</h4>
+      <ul>
+        <li>Took the hardest production bugs on schedule generation.</li>
+        <li>Traced each error from the database records to find where wrong values came from, then fixed the cause in the legacy code.</li>
+        <li>Implemented cases the legacy code did not handle, such as early withdrawal from the contract (recesso) and over-indebtedness procedures (sovraindebitamento).</li>
+      </ul>
+      <h4>Decisions and trade-offs</h4>
+      <p><strong>Diagnose from the data first.</strong> Starting at the database shows whether the fault is in the input or in the calculation, before touching code.</p>
+      <h4>Results</h4>
+      <p>The amortization module was fixed and extended in production at major Italian banking institutions.</p>
+    </div>
+  </details>
+</section>
+
+<section id="skills">
+  <p class="label">Skills</p>
+  <h2>What I work with</h2>
+  <p class="sub">Go is the primary language. The rest I use where the project needs it.</p>
+  <dl class="skills">
+    <dt>Backend</dt><dd>Go, Java / Spring, Python, Node.js (NestJS, Express)</dd>
+    <dt>Infrastructure</dt><dd>Kubernetes (on-prem and cloud), AWS, Docker, Terraform, CI/CD</dd>
+    <dt>Data and realtime</dt><dd>PostgreSQL, MySQL, Redis, WebSocket, gRPC, NATS, event-driven systems</dd>
+    <dt>Auth</dt><dd>OAuth 2.0 / OIDC, SSO, identity providers, token-based authentication</dd>
+    <dt>Frontend and mobile</dt><dd>React, TypeScript, Next.js, Angular, React Native, Flutter / Dart</dd>
+    <dt>Domains</dt><dd>Multi-tenant and white-label SaaS, ticketing, fantasy sports, healthcare data, banking</dd>
+  </dl>
+</section>
+
+<section id="leadership">
+  <p class="label">Leadership</p>
+  <h2>Growing a team from 2 to 10</h2>
+  <ul class="lead-list">
+    <li>Co-founded Diveedi Lab in 2019 and led its technical organization until 2026, a company that combined its own B2B SaaS products with technical consulting.</li>
+    <li>Hired 15+ engineers over 7 years, and designed the interview process, including custom coding challenges for backend and DevOps roles.</li>
+    <li>Ran code review and cross-functional delivery across backend, frontend, mobile and operations.</li>
+    <li>Acted as senior technical contact for B2B clients in fintech, ESG reporting, real estate and document management, covering architecture, scoping and delivery.</li>
+  </ul>
+</section>
+
+<footer id="contact">
+  <p class="label">Contact</p>
+  <h2>Open to senior backend and technical leadership roles</h2>
+  <p class="sub">Remote or hybrid. Based in Valtellina, Italy.</p>
+  <a class="mail" href="mailto:nicolagianoli.97@gmail.com">nicolagianoli.97@gmail.com</a>
+  <p class="links"><a href="https://www.linkedin.com/in/nicolagianoli/">LinkedIn</a> · <a href="https://github.com/nicolag97">GitHub</a></p>
+</footer>
+</div>
+</body>
+</html>
